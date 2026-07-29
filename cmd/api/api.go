@@ -38,6 +38,8 @@ func (app *application) mount() *chi.Mux {
 
 	r.Route("/v1", func(r chi.Router) {
 		r.Get("/health", app.healthCheckHandler)
+
+		r.Post("/user/register", app.createUserHandler)
 	})
 
 	return r
